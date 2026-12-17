@@ -10,6 +10,9 @@ mod-font/
 src/LiberationSansAtlas.bin
 src/LiberationSans-Oyun.ttf
 
+# Çeviri denetleyici çalışma alanı (chunks manifestleriyle birlikte)
+translation-work/
+
 # Editör / işletim sistemi
 .vs/
 .vscode/
