@@ -1,0 +1,17 @@
+# .NET derleme çıktıları
+src/obj/
+src/bin/
+*.user
+
+# build.ps1 tarafından üretilen mod çıktıları
+mod-font/
+
+# Oyun dosyalarından çıkarılan / türetilen geçici varlıklar
+src/LiberationSansAtlas.bin
+src/LiberationSans-Oyun.ttf
+
+# Editör / işletim sistemi
+.vs/
+.vscode/
+*.tmp
+Thumbs.db
