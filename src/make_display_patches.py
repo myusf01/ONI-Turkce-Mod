@@ -476,6 +476,31 @@ def build_asset_patch(asset):
         }
         asset.add_glyph(u, glyph_dict, new_crop)
 
+    # Turkce okunurluk: GRAYSTROKE'un yerel 'i' glifi tasarim geregi noktasiz.
+    # 0x69'u noktali yeni bir glife yonlendiriyoruz — runtime 'glyph=' satirini
+    # islerken charLookup'i kosulsuz gunceller ('char=' mevcut karakteri atlar).
+    # 0x131 (ı) eski noktasiz glife alias olarak kalmaya devam eder.
+    if dotless is None and "ı" in missing:
+        b_crop, b_w, b_h, b_m, _ = base_of("i")
+        base_left = int(round(b_m[2]))
+        base_top = int(round(b_m[3]))
+        base_center = base_left + b_w / 2.0
+        crop, aw, ah = asset.period_part()
+        parts = [(crop, aw, ah, base_center - aw / 2.0, base_top + accent_rise_i)]
+        new_crop, W, H, new_m = asset.compose(
+            b_crop, (0, 0, b_w, b_h), b_m, parts)
+        glyph_dict = {
+            "m_Index": 0,
+            "m_Metrics": {
+                "m_Width": new_m[0], "m_Height": new_m[1],
+                "m_HorizontalBearingX": new_m[2], "m_HorizontalBearingY": new_m[3],
+                "m_HorizontalAdvance": new_m[4],
+            },
+            "m_GlyphRect": {"m_X": 0, "m_Y": 0, "m_Width": W, "m_Height": H},
+            "m_Scale": 1.0, "m_AtlasIndex": 0, "m_ClassDefinitionType": 0,
+        }
+        asset.add_glyph(ord("i"), glyph_dict, new_crop)
+
     return asset.new_glyphs, asset.alias_chars
 
 

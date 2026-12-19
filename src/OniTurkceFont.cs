@@ -212,6 +212,12 @@ namespace OniTurkceFont
                 addedGlyphs.Add(g);
                 glyphCount++;
 
+                // Ayni unicode'dan eski kayit varsa listeden kaldir (i remapi gibi);
+                // sozluk kosulsuz guncellenir ama liste de tutarli kalmali.
+                for (int ci = asset.characterTable.Count - 1; ci >= 0; ci--)
+                    if (asset.characterTable[ci].unicode == (uint)unicode)
+                        asset.characterTable.RemoveAt(ci);
+
                 TMP_Character ch = new TMP_Character((uint)unicode, asset, g);
                 asset.characterTable.Add(ch);
                 charLookup[(uint)unicode] = ch;
